@@ -1,11 +1,11 @@
 option casemap:none
 .data
-	a real8 15.0
-	b real8 4.0
-	c real8 150.0
+	a real8 15.8
+	b real8 4.5
+	c real8 2.5
 	tt real8 33.0
 	f real8 4.0
-	result real8 ?
+	result dword ?
 .code
 main PROC
 	fld c
@@ -23,7 +23,8 @@ main PROC
 	fld1
 	fsubp
 	fdivp
-	fstp result
+	fistp result
+	mov eax, result
 	ret
 main ENDP
 END
